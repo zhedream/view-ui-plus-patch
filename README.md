@@ -71,3 +71,42 @@ pnpm test:e2e --debug
 ```sh
 pnpm lint
 ```
+
+# 背景
+
+有修改源码的需求：
+
+1. clone view-ui-plus 到本地
+
+2. 修改源码，构建打包
+
+3. 项目中安装 view-ui-plus@1.3.24
+
+4. pnpm patch view-ui-plus@1.3.24
+
+```
+pnpm patch view-ui-plus@1.3.24
+  ⎿  Patch: You can now edit the package at:
+
+       /home/user/workspace/view-patch/node_modules/.pnpm_patches/view-ui-plus@1.3.24
+
+     To commit your changes, run:
+
+       pnpm patch-commit '/home/user/workspace/view-patch/node_modules/.pnpm_patches/view-ui-plus@1.3.24'
+```
+
+5. 把修改源码和构建产物复制到 patch 编辑目录替换
+
+6. 最后 pnpm patch-commit 可生成补丁
+
+7. 删除 node_modules 重新 pnpm i
+
+8. pnpm dev 即可使用打补丁后的库
+
+## 其他
+
+看 package.json 的 main 入口，是源码入口，还是打包产物入口（dist）
+
+如果是产物入口 dist，就需要 clone 构建 dist 替换 dist，patch 源码可不用，但一起 dist 和 源码 一起 patch 更好
+
+如果入口是源码 src， 可不需要 clone 构建 dist
